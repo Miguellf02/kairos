@@ -1,0 +1,45 @@
+# Ejemplo de perfil semilla. Cópialo a data/profile.yaml y edítalo antes del primer arranque.
+# Después todo se edita desde la UI (Ajustes / Objetivos).
+
+profile:
+  name: Tu nombre
+  birth_date: 1995-01-01        # solo se usa la edad para estimar el gasto basal
+  sex: male
+  height_cm: 175
+  city: Tu ciudad
+  occupation: ""
+  start_weight_kg: 80
+  target_weight_kg: 75
+  target_date: 2027-04-25
+  notes: ""
+  # Horarios de trabajo por tramos (fechas inclusivas). El último tramo sin 'until' es indefinido.
+  work_schedule:
+    - start: "09:00"
+      end: "18:00"
+      label: Trabajo
+  vision: ""
+
+goals:
+  main:
+    - title: Bajar a 75 kg
+      description: A 0,4-0,5 kg por semana, sin dietas extremas.
+      deadline: 2027-04-25
+      metric_name: Peso
+      metric_unit: kg
+      metric_start: 80
+      metric_target: 75
+    - title: Terminar un maratón
+      deadline: 2027-04-25
+  long: []
+  short: []
+
+# kind: manual | training | kcal | protein
+#   training/kcal/protein se autocompletan con los datos del día si no los marcas a mano.
+checklist:
+  - label: Entreno del plan hecho
+    kind: training
+  - label: Kcal dentro del objetivo
+    kind: kcal
+  - label: Proteína alcanzada
+    kind: protein
+  - label: Dormir 7,5 h

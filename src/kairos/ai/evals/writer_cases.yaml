@@ -1,0 +1,91 @@
+# Datos del día tal como los calcula el motor (services/review.day_facts). Ficticios.
+- name: dia_redondo
+  facts:
+    fecha: "Martes, 8 de diciembre"
+    puntuacion: 100
+    puntuacion_sobre: 100
+    hecho: ["Entreno del plan hecho", "Kcal dentro del objetivo", "Proteína alcanzada", "Creatina"]
+    sin_hacer: []
+    sin_marcar: []
+    comida: {kcal: 2180, objetivo_kcal: 2210, proteina_g: 152, objetivo_proteina_g: 150, comidas: 4}
+    entreno: [{sesion: "07:00 Rodaje suave 4,5 km", estado: done}]
+    desviaciones: []
+    cambios_plan: []
+    ajustes: []
+    accion: "Deja preparado esta noche lo de mañana: 07:00 Push: pecho, hombro y tríceps."
+    manana: {fecha: "Miércoles, 9 de diciembre", sesiones: ["07:00 Push: pecho, hombro y tríceps"], kcal: 2140, proteina_g: 150, foco: "Fuerza con técnica limpia."}
+- name: comio_de_mas
+  facts:
+    fecha: "Sábado, 12 de diciembre"
+    puntuacion: 57
+    puntuacion_sobre: 100
+    hecho: ["Entreno del plan hecho", "Proteína alcanzada"]
+    sin_hacer: ["Kcal dentro del objetivo", "0 alcohol"]
+    sin_marcar: []
+    comida: {kcal: 3120, objetivo_kcal: 2090, proteina_g: 160, objetivo_proteina_g: 150, comidas: 5}
+    entreno: []
+    desviaciones: ["Alcohol registrado 1 día de los últimos 7 en periodo de 0 alcohol."]
+    cambios_plan: []
+    ajustes: ["Mañana el objetivo sigue en 2430 kcal: no se compensa comiendo menos.", "Alcohol registrado 1 día de los últimos 7 en periodo de 0 alcohol."]
+    accion: "Deja preparado esta noche lo de mañana: 09:00 Tirada larga 10 km."
+    manana: {fecha: "Domingo, 13 de diciembre", sesiones: ["09:00 Tirada larga 10 km"], kcal: 2430, proteina_g: 150, foco: "Tirada larga tranquila."}
+- name: entreno_perdido_y_movido
+  facts:
+    fecha: "Jueves, 10 de diciembre"
+    puntuacion: 63
+    puntuacion_sobre: 100
+    hecho: ["Kcal dentro del objetivo", "Proteína alcanzada", "Creatina"]
+    sin_hacer: ["Entreno del plan hecho"]
+    sin_marcar: ["Sueño ≥ 7,5 h"]
+    comida: {kcal: 2050, objetivo_kcal: 2110, proteina_g: 141, objetivo_proteina_g: 150, comidas: 3}
+    entreno: [{sesion: "07:00 Rodaje suave 30'", estado: skipped}]
+    desviaciones: []
+    cambios_plan: ["Rodaje suave 30': movida al viernes a las 07:45, primer hueco que respeta descansos y cargas."]
+    ajustes: ["Rodaje suave 30': movida al viernes a las 07:45, primer hueco que respeta descansos y cargas."]
+    accion: "Marca ahora lo que falta en la checklist."
+    manana: {fecha: "Viernes, 11 de diciembre", sesiones: ["07:00 Pull: espalda y bíceps", "07:45 Rodaje suave 30'"], kcal: 2290, proteina_g: 150, foco: "Rodaje de verdad suave."}
+- name: sin_comidas
+  facts:
+    fecha: "Lunes, 14 de diciembre"
+    puntuacion: 38
+    puntuacion_sobre: 100
+    hecho: ["Entreno del plan hecho"]
+    sin_hacer: []
+    sin_marcar: ["Kcal dentro del objetivo", "Proteína alcanzada", "Creatina"]
+    comida: null
+    entreno: [{sesion: "07:00 Legs: pierna + core", estado: done}]
+    desviaciones: []
+    cambios_plan: []
+    ajustes: ["Mañana registra al menos las comidas principales."]
+    accion: "Marca ahora lo que falta en la checklist."
+    manana: {fecha: "Martes, 15 de diciembre", sesiones: ["07:00 Rodaje suave 35'"], kcal: 2200, proteina_g: 150, foco: ""}
+- name: proteina_baja_varios_dias
+  facts:
+    fecha: "Miércoles, 16 de diciembre"
+    puntuacion: 70
+    puntuacion_sobre: 100
+    hecho: ["Entreno del plan hecho", "Kcal dentro del objetivo", "Creatina"]
+    sin_hacer: ["Proteína alcanzada"]
+    sin_marcar: []
+    comida: {kcal: 2010, objetivo_kcal: 2140, proteina_g: 104, objetivo_proteina_g: 150, comidas: 3}
+    entreno: [{sesion: "07:00 Push: pecho, hombro y tríceps", estado: done}]
+    desviaciones: ["Proteína por debajo del objetivo 4 de los últimos 7 días. Una ración de proteína más en la comida que menos te cueste."]
+    cambios_plan: []
+    ajustes: ["Proteína en cada comida de mañana, empezando por el desayuno.", "Proteína por debajo del objetivo 4 de los últimos 7 días. Una ración de proteína más en la comida que menos te cueste."]
+    accion: "Deja preparado esta noche lo de mañana: 07:00 Rodaje suave 40'."
+    manana: {fecha: "Jueves, 17 de diciembre", sesiones: ["07:00 Rodaje suave 40'"], kcal: 2290, proteina_g: 150, foco: ""}
+- name: descanso
+  facts:
+    fecha: "Sábado, 19 de diciembre"
+    puntuacion: 88
+    puntuacion_sobre: 100
+    hecho: ["Entreno del plan hecho", "Kcal dentro del objetivo", "Proteína alcanzada", "Sueño ≥ 7,5 h"]
+    sin_hacer: ["Creatina"]
+    sin_marcar: []
+    comida: {kcal: 2000, objetivo_kcal: 2050, proteina_g: 150, objetivo_proteina_g: 150, comidas: 4}
+    entreno: []
+    desviaciones: ["Bajando más de 0,75 kg/semana 2 semanas seguidas: el plan sube kcal para no perder músculo."]
+    cambios_plan: []
+    ajustes: ["Bajando más de 0,75 kg/semana 2 semanas seguidas: el plan sube kcal para no perder músculo."]
+    accion: "Deja preparado esta noche lo de mañana: 09:00 Tirada larga 12,5 km."
+    manana: {fecha: "Domingo, 20 de diciembre", sesiones: ["09:00 Tirada larga 12,5 km"], kcal: 2560, proteina_g: 150, foco: "Tirada larga tranquila y comer bien después."}

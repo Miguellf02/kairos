@@ -1,0 +1,30 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import card, session_rows, bullets, meter, focus_blocks %}
+{% block body %}
+{% if focus %}{% call card("¿Hecho?", note=focus.countdown) %}{{ focus_blocks(focus, links=True) }}{% endcall %}{% endif %}
+{% call card("Puntuación", note=author_note) %}
+<div style="font-size:40px;line-height:1;font-weight:600;letter-spacing:-.04em;color:#ededed;">{{ score }}<span style="font-size:16px;font-weight:400;color:#8f8f8f;"> / 100</span></div>
+{{ meter(score) }}
+{% endcall %}
+{% if lines %}
+<tr><td style="padding:4px 4px 16px 4px;">
+{% for l in lines %}<p style="margin:0 0 10px 0;font-size:15px;line-height:1.6;color:#ededed;">{{ l }}</p>{% endfor %}
+</td></tr>
+{% endif %}
+{% call card("Checklist") %}
+{{ bullets(done, "#46a758", "&#9632;") }}
+{% if missed %}{{ bullets(missed, "#e5484d", "&#9632;") }}{% endif %}
+{% if pending %}
+<p style="margin:12px 0 8px 0;font-size:12px;color:#8f8f8f;">Sin marcar</p>
+{{ bullets(pending, "#525252", "&#9633;") }}
+<p style="margin:12px 0 0 0;font-size:13px;"><a href="{{ check_url }}" style="color:#ededed;text-decoration:underline;">Marcar lo que falta</a></p>
+{% endif %}
+{% endcall %}
+{% if deviations %}{% call card("Desviaciones") %}{{ bullets(deviations, "#e8a33d", "&#9632;") }}{% endcall %}{% endif %}
+{% if replan_changes %}{% call card("Cambios en el plan") %}{{ bullets(replan_changes) }}{% endcall %}{% endif %}
+{% call card("Mañana", note=tomorrow_date) %}
+{{ session_rows(tomorrow_sessions) }}
+<p style="margin:4px 0 0 0;font-size:13px;color:#a1a1a1;">{{ tomorrow_kcal }} kcal · {{ tomorrow_protein }} g de proteína{% if focus_tomorrow %} · {{ focus_tomorrow }}{% endif %}</p>
+{% if tomorrow_agenda %}<div style="margin-top:12px;">{{ bullets(tomorrow_agenda) }}</div>{% endif %}
+{% endcall %}
+{% endblock %}

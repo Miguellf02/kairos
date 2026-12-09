@@ -1,0 +1,187 @@
+name|aliases|portion|portion_g|kcal|protein_g|category|source
+Café solo|cafe solo;espresso;cafe;cafe americano|1 taza|30|2|0.1|bebida|estimate
+Café con leche|cafe con leche;latte;cafe con leche semidesnatada;manchado|1 taza (200 ml)|200|70|4.5|bebida|estimate
+Cortado|cortado|1 taza (60 ml)|60|20|1.2|bebida|estimate
+Capuchino|capuchino;cappuccino|1 taza (250 ml)|250|110|6|bebida|estimate
+Leche semidesnatada|leche;leche semi;leche semidesnatada|1 vaso (250 ml)|250|115|8|lacteo|estimate
+Leche entera|leche entera|1 vaso (250 ml)|250|160|8|lacteo|estimate
+Bebida de avena|bebida de avena;leche de avena;bebida vegetal|1 vaso (250 ml)|250|110|2|bebida|estimate
+Cacao soluble con leche|colacao;cola cao;nesquik;cacao con leche|1 vaso (250 ml + 2 cdas)|270|220|9|bebida|estimate
+Zumo de naranja|zumo de naranja;zumo;zumo natural|1 vaso (200 ml)|200|90|1.4|bebida|estimate
+Tostada con tomate y aceite|tostada con tomate;pan con tomate;tostada con tomate y aceite;pan tumaca;pan con tomate y aceite|1 tostada (media barrita)|90|230|6|desayuno|estimate
+Tostada con mantequilla y mermelada|tostada con mantequilla;tostada con mermelada;tostada con mantequilla y mermelada|1 tostada|80|250|5|desayuno|estimate
+Tostada con aguacate|tostada de aguacate;tostada con aguacate|1 tostada|120|280|6|desayuno|estimate
+Tostada con jamón|tostada con jamon;tostada de jamon|1 tostada|110|290|16|desayuno|estimate
+Tostada con aceite|tostada con aceite;tostada de aceite|1 tostada|70|210|5|desayuno|estimate
+Tostada|tostada;pan tostado|1 rebanada (35 g)|35|90|3.5|pan|estimate
+Croissant|croissant;cruasan|1 unidad|60|250|5|bolleria|estimate
+Napolitana de chocolate|napolitana;napolitana de chocolate|1 unidad|90|360|6|bolleria|estimate
+Magdalena|magdalena|1 unidad|30|130|2|bolleria|estimate
+Ensaimada|ensaimada;ensanada|1 unidad mediana|80|340|5|bolleria|estimate
+Churros|churros;churro|1 ración (4 churros)|100|360|5|bolleria|estimate
+Porras|porras;porra|2 porras|120|430|6|bolleria|estimate
+Donut|donut;donuts;dónut|1 unidad|55|230|3|bolleria|estimate
+Chocolate a la taza|chocolate a la taza;chocolate caliente|1 taza|200|300|7|bebida|estimate
+Galletas María|galletas;galletas maria;galleta|5 galletas|30|130|2|snack|estimate
+Cereales con leche|cereales;cereales con leche;bol de cereales|1 bol (40 g + 200 ml)|240|260|10|desayuno|estimate
+Avena con leche|avena;porridge;gachas de avena;copos de avena;avena con leche|1 bol (50 g + 250 ml)|300|310|14|desayuno|estimate
+Yogur natural|yogur;yogur natural|1 unidad (125 g)|125|75|4.5|lacteo|estimate
+Yogur griego|yogur griego;griego;yogur griego natural|1 unidad (125 g)|125|150|4|lacteo|estimate
+Yogur alto en proteína|yogur proteico;yogur alto en proteinas;skyr;yopro|1 unidad (200 g)|200|130|20|lacteo|estimate
+Queso fresco batido|queso batido;queso fresco batido|1 tarrina (250 g)|250|115|20|lacteo|estimate
+Queso fresco|queso fresco;queso de burgos|1 ración (60 g)|60|110|7|lacteo|estimate
+Kéfir|kefir|1 vaso (200 ml)|200|130|7|lacteo|estimate
+Huevo cocido|huevo;huevo cocido;huevo duro|1 huevo|60|80|7|huevo|estimate
+Huevo frito|huevo frito|1 huevo|60|130|7|huevo|estimate
+Tortilla francesa|tortilla francesa|2 huevos|120|200|13|huevo|estimate
+Huevos revueltos|huevos revueltos;revuelto;revuelto de huevos|2 huevos|130|220|14|huevo|estimate
+Claras de huevo|claras;claras de huevo|4 claras (130 g)|130|65|14|huevo|estimate
+Batido de proteína|batido de proteina;proteina;whey;batido de whey;scoop de proteina|1 cacito (30 g) con agua|30|120|24|suplemento|estimate
+Batido de proteína con leche|batido de proteina con leche;proteina con leche|1 cacito + 250 ml de leche|280|235|32|suplemento|estimate
+Barrita de proteína|barrita de proteina;barrita proteica|1 unidad (60 g)|60|210|20|snack|estimate
+Barrita de cereales|barrita de cereales;barrita|1 unidad (25 g)|25|100|1.5|snack|estimate
+Creatina|creatina|5 g|5|0|0|suplemento|estimate
+Gel energético|gel;gel energetico|1 gel|40|100|0|suplemento|estimate
+Pan (trozo)|pan;trozo de pan;pan blanco;panecillo|1 trozo (50 g)|50|135|4.5|pan|estimate
+Barra de pan|barra de pan;barra;baguette|1 barra (250 g)|250|680|22|pan|estimate
+Pan integral|pan integral;pan de molde integral|2 rebanadas (60 g)|60|150|7|pan|estimate
+Pan de molde|pan de molde;pan bimbo|2 rebanadas (50 g)|50|130|4|pan|estimate
+Pan de pita|pita;pan de pita|1 unidad (60 g)|60|165|5.5|pan|estimate
+Tortilla de trigo|tortilla de trigo;wrap;fajita|1 unidad (60 g)|60|180|5|pan|estimate
+Bocadillo de jamón serrano|bocadillo de jamon;bocata de jamon;bocadillo de jamon serrano|1 bocadillo (media barra)|200|520|28|bocadillo|estimate
+Bocadillo de calamares|bocadillo de calamares;bocata de calamares|1 bocadillo|250|650|22|bocadillo|estimate
+Bocadillo de tortilla|bocadillo de tortilla;bocata de tortilla|1 bocadillo|280|620|19|bocadillo|estimate
+Bocadillo de lomo|bocadillo de lomo;bocata de lomo;bocadillo de lomo con queso|1 bocadillo|230|560|33|bocadillo|estimate
+Bocadillo de pollo|bocadillo de pollo;bocata de pollo|1 bocadillo|250|540|35|bocadillo|estimate
+Bocadillo de atún|bocadillo de atun;bocata de atun|1 bocadillo|220|500|25|bocadillo|estimate
+Bocadillo de chorizo|bocadillo de chorizo;bocata de chorizo|1 bocadillo|200|600|22|bocadillo|estimate
+Bocadillo de bacon con queso|bocadillo de bacon;bocata de bacon;bocadillo de bacon con queso|1 bocadillo|230|650|26|bocadillo|estimate
+Bocadillo de queso|bocadillo de queso;bocata de queso|1 bocadillo|180|500|20|bocadillo|estimate
+Sándwich mixto|sandwich mixto;mixto;sandwich de jamon y queso|1 unidad|130|330|17|bocadillo|estimate
+Sándwich vegetal|sandwich vegetal;vegetal|1 unidad|200|380|14|bocadillo|estimate
+Pepito de ternera|pepito;pepito de ternera|1 unidad|230|560|32|bocadillo|estimate
+Montadito|montadito|1 unidad|60|160|7|bocadillo|estimate
+Kebab|kebab;doner;durum;doner kebab|1 unidad|350|750|35|fast_food|estimate
+Tortilla de patatas|tortilla de patatas;tortilla;pincho de tortilla;pincho de tortilla de patatas;tortilla espanola;racion de tortilla de patatas|1 pincho (120 g)|120|240|8|tapa|estimate
+Patatas bravas|bravas;patatas bravas|1 ración (250 g)|250|520|5|tapa|estimate
+Croqueta|croquetas;croqueta;croquetas de jamon;croqueta de jamon|1 croqueta (30 g)|30|80|3|tapa|estimate
+Calamares a la romana|calamares;calamares a la romana;rabas|1 ración (200 g)|200|420|24|tapa|estimate
+Boquerones en vinagre|boquerones;boquerones en vinagre|1 ración (100 g)|100|170|17|tapa|estimate
+Boquerones fritos|boquerones fritos|1 ración (150 g)|150|380|26|tapa|estimate
+Jamón serrano|jamon;jamon serrano;jamon iberico|1 ración (50 g)|50|125|15|carne|estimate
+Queso curado|queso;queso curado;queso manchego;queso semicurado|1 ración (40 g)|40|165|10|lacteo|estimate
+Aceitunas|aceitunas|1 ración (15 unidades)|50|75|0.5|tapa|estimate
+Ensaladilla rusa|ensaladilla;ensaladilla rusa|1 ración (200 g)|200|380|8|tapa|estimate
+Pimientos de Padrón|pimientos de padron;padron|1 ración (150 g)|150|160|2.5|tapa|estimate
+Gambas al ajillo|gambas al ajillo|1 cazuela (150 g)|150|300|22|tapa|estimate
+Pulpo a la gallega|pulpo;pulpo a la gallega|1 ración (200 g)|200|330|32|tapa|estimate
+Huevos rotos con jamón|huevos rotos;huevos rotos con jamon|1 ración|350|750|25|plato|estimate
+Nachos con queso|nachos;nachos con queso|1 ración (200 g)|200|620|14|snack|estimate
+Patatas fritas de bolsa|patatas fritas de bolsa;patatas de bolsa;chips|1 bolsa pequeña (40 g)|40|215|2.5|snack|estimate
+Frutos secos|frutos secos;nueces;almendras;anacardos;cacahuetes;pistachos|1 puñado (30 g)|30|185|6|snack|estimate
+Hummus|hummus|2 cucharadas (60 g)|60|160|5|snack|estimate
+Lentejas con chorizo|lentejas;lentejas con chorizo|1 plato (350 g)|350|520|26|cuchara|estimate
+Lentejas con verduras|lentejas con verduras;lentejas estofadas|1 plato (350 g)|350|380|22|cuchara|estimate
+Garbanzos con espinacas|garbanzos con espinacas|1 plato (300 g)|300|400|17|cuchara|estimate
+Cocido madrileño|cocido;cocido madrileno;cocido completo|1 ración completa (sopa, garbanzos y carnes)|600|1100|60|cuchara|estimate
+Fabada asturiana|fabada;fabada asturiana|1 plato (350 g)|350|650|30|cuchara|estimate
+Potaje de garbanzos|potaje;garbanzos;potaje de garbanzos|1 plato (350 g)|350|430|19|cuchara|estimate
+Alubias con verduras|alubias;judias blancas;alubias con verduras|1 plato (300 g)|300|330|17|cuchara|estimate
+Sopa de fideos|sopa;sopa de fideos;caldo con fideos|1 plato (300 g)|300|150|7|cuchara|estimate
+Crema de verduras|crema de verduras;pure de verduras;crema de calabacin;crema de calabaza|1 plato (300 g)|300|180|5|cuchara|estimate
+Sopa de miso|sopa de miso;miso|1 cuenco (250 ml)|250|60|4|cuchara|estimate
+Gazpacho|gazpacho|1 vaso (250 ml)|250|130|2|cuchara|estimate
+Salmorejo|salmorejo|1 cuenco (250 g)|250|300|7|cuchara|estimate
+Paella|paella;paella mixta;paella de marisco;arroz con marisco;paella valenciana|1 plato (350 g)|350|560|25|plato|estimate
+Arroz blanco|arroz;arroz blanco;arroz cocido|1 plato (200 g cocido)|200|260|5|plato|estimate
+Arroz a la cubana|arroz a la cubana|1 plato (400 g)|400|650|15|plato|estimate
+Macarrones con tomate|macarrones;macarrones con tomate;pasta con tomate|1 plato (350 g)|350|520|16|plato|estimate
+Espaguetis a la boloñesa|espaguetis;espaguetis a la bolonesa;spaghetti;pasta bolonesa;pasta con carne;macarrones con carne|1 plato (350 g)|350|600|28|plato|estimate
+Pasta carbonara|carbonara;pasta carbonara;espaguetis carbonara|1 plato (350 g)|350|750|28|plato|estimate
+Pasta cocida|pasta;pasta cocida|1 plato (200 g cocida)|200|300|11|plato|estimate
+Lasaña|lasana;lasagna|1 ración (300 g)|300|500|26|plato|estimate
+Fideuá|fideua|1 plato (350 g)|350|560|22|plato|estimate
+Pechuga de pollo a la plancha|pollo;pechuga de pollo;pechuga;pollo a la plancha;pechuga a la plancha|1 pechuga (150 g)|150|245|46|carne|estimate
+Pollo asado|muslo de pollo;pollo asado;cuarto de pollo|1 cuarto (250 g)|250|475|50|carne|estimate
+Medio pollo asado|medio pollo;medio pollo asado|medio pollo (300 g sin hueso)|300|640|70|carne|estimate
+Pollo al ajillo|pollo al ajillo|1 ración (250 g)|250|430|38|carne|estimate
+Filete de ternera|filete;filete de ternera;ternera a la plancha;ternera|1 filete (150 g)|150|250|40|carne|estimate
+Entrecot|entrecot;chuleton;ribeye|1 pieza (300 g)|300|780|66|carne|estimate
+Carne de hamburguesa|hamburguesa casera;carne de hamburguesa|1 filete (150 g)|150|380|30|carne|estimate
+Lomo de cerdo|lomo;lomo de cerdo;cinta de lomo;lomo a la plancha|1 ración (150 g)|150|240|40|carne|estimate
+Secreto ibérico|secreto;secreto iberico;presa;pluma|1 ración (200 g)|200|620|38|carne|estimate
+Costillas de cerdo|costillas;costillas de cerdo|1 ración (300 g)|300|800|50|carne|estimate
+Albóndigas en salsa|albondigas;albondigas en salsa|1 ración (6 unidades)|250|480|26|carne|estimate
+Pierna de cordero asada|cordero;pierna de cordero;cordero asado|1 ración (250 g sin hueso)|250|600|60|carne|estimate
+Chorizo|chorizo|1 ración (50 g)|50|230|12|carne|estimate
+Pavo en lonchas|pavo;fiambre de pavo;pechuga de pavo|4 lonchas (60 g)|60|60|11|carne|estimate
+Salmón ahumado|salmon ahumado|1 ración (60 g)|60|110|14|pescado|estimate
+Tosta de salmón ahumado|tosta de salmon;tosta de salmon ahumado;tosta de salmon ahumado con queso crema;tosta de salmon con queso crema|2 tostas|200|460|24|desayuno|estimate
+Salmón a la plancha|salmon;salmon a la plancha|1 lomo (150 g)|150|310|30|pescado|estimate
+Merluza a la plancha|merluza;pescado blanco;merluza a la plancha;pescado|1 ración (180 g)|180|170|33|pescado|estimate
+Merluza rebozada|merluza rebozada;merluza a la romana|1 ración (200 g)|200|380|28|pescado|estimate
+Atún en aceite|atun;lata de atun;atun en aceite|1 lata (52 g escurrido)|52|105|13|pescado|estimate
+Atún al natural|atun al natural|1 lata (52 g escurrido)|52|55|12.5|pescado|estimate
+Gambas a la plancha|gambas;gambas a la plancha;langostinos|1 ración (200 g)|200|200|40|pescado|estimate
+Mejillones|mejillones;mejillones al vapor|1 ración (300 g con concha)|300|130|20|pescado|estimate
+Sardinas|sardinas;sardinas en lata|1 lata (85 g)|85|180|20|pescado|estimate
+Bacalao|bacalao|1 ración (180 g)|180|190|38|pescado|estimate
+Dorada o lubina|dorada;lubina;dorada a la plancha;lubina a la plancha|1 pieza (250 g)|250|300|45|pescado|estimate
+Sepia a la plancha|sepia;calamar a la plancha;sepia a la plancha|1 ración (200 g)|200|170|32|pescado|estimate
+Ensalada mixta|ensalada;ensalada mixta|1 plato con aceite|300|220|5|verdura|estimate
+Ensalada mixta con atún y huevo|ensalada con atun;ensalada mixta con atun;ensalada de atun|1 plato|350|380|22|verdura|estimate
+Ensalada César|ensalada cesar|1 plato|300|450|25|verdura|estimate
+Verduras a la plancha|verduras;verdura;parrillada de verduras;verduras a la plancha|1 plato (300 g)|300|160|5|verdura|estimate
+Judías verdes con patata|judias verdes;judias verdes con patata|1 plato (350 g)|350|240|8|verdura|estimate
+Pisto|pisto|1 ración (250 g)|250|200|4|verdura|estimate
+Patata cocida|patata;patata cocida;patatas cocidas|1 mediana (200 g)|200|170|4|verdura|estimate
+Patatas fritas|patatas fritas|1 ración (150 g)|150|470|5|verdura|estimate
+Patatas al horno|patatas al horno;patatas asadas|1 ración (200 g)|200|240|5|verdura|estimate
+Plátano|platano;banana|1 unidad (120 g)|120|105|1.3|fruta|estimate
+Manzana|manzana|1 unidad (180 g)|180|95|0.5|fruta|estimate
+Naranja|naranja;mandarina|1 unidad (180 g)|180|85|1.7|fruta|estimate
+Fresas|fresas|1 bol (200 g)|200|65|1.3|fruta|estimate
+Uvas|uvas|1 racimo (150 g)|150|105|1|fruta|estimate
+Pera|pera|1 unidad (180 g)|180|100|0.7|fruta|estimate
+Kiwi|kiwi|1 unidad (75 g)|75|45|0.8|fruta|estimate
+Aguacate|aguacate|medio aguacate (70 g)|70|115|1.4|fruta|estimate
+Fruta|fruta;pieza de fruta|1 pieza (150 g)|150|80|1|fruta|estimate
+Dátiles|datiles;datil|3 dátiles (25 g)|25|70|0.6|fruta|estimate
+Pizza|pizza;pizza margarita;pizza mediana|1 pizza mediana entera|450|1000|42|fast_food|estimate
+Porción de pizza|porcion de pizza;trozo de pizza|1 porción|110|280|12|fast_food|estimate
+Hamburguesa|hamburguesa;burger;whopper;big mac|1 unidad|220|550|28|fast_food|estimate
+Menú de hamburguesa|hamburguesa con patatas;hamburguesa con patatas fritas;menu de hamburguesa;burger con patatas;burger con patatas fritas|1 hamburguesa + patatas medianas|450|1050|35|fast_food|estimate
+Burrito|burrito|1 unidad (350 g)|350|700|30|fast_food|estimate
+Sushi|sushi;nigiri;maki|8 piezas|200|330|13|fast_food|estimate
+Poke bowl|poke;poke bowl|1 bowl|450|650|30|fast_food|estimate
+Nuggets de pollo|nuggets;nuggets de pollo|6 nuggets|100|280|15|fast_food|estimate
+Perrito caliente|perrito;perrito caliente;hot dog|1 unidad|110|290|10|fast_food|estimate
+Flan|flan;flan de huevo|1 unidad (120 g)|120|170|5|postre|estimate
+Natillas|natillas|1 unidad (125 g)|125|160|4|postre|estimate
+Arroz con leche|arroz con leche|1 ración (150 g)|150|200|5|postre|estimate
+Helado|helado;tarrina de helado|2 bolas (100 g)|100|210|3.5|postre|estimate
+Tarta de queso|tarta de queso;cheesecake|1 porción (120 g)|120|400|7|postre|estimate
+Tarta|tarta;pastel;trozo de tarta|1 porción (100 g)|100|350|4|postre|estimate
+Chocolate negro|chocolate;chocolate negro;onza de chocolate|2 onzas (20 g)|20|110|1.6|snack|estimate
+Caña de cerveza|cana;cerveza;cana de cerveza|1 caña (200 ml)|200|85|0.8|alcohol|estimate
+Tercio de cerveza|tercio;tercio de cerveza;botellin|1 tercio (330 ml)|330|140|1.3|alcohol|estimate
+Doble de cerveza|doble de cerveza;pinta;jarra de cerveza|1 doble (400 ml)|400|170|1.6|alcohol|estimate
+Cerveza sin alcohol|cerveza sin alcohol;cerveza 0.0;cerveza sin|1 tercio (330 ml)|330|70|1|bebida|estimate
+Copa de vino|vino;vino tinto;copa de vino;vino blanco;copa de vino tinto;copa de vino blanco|1 copa (150 ml)|150|125|0.1|alcohol|estimate
+Tinto de verano|tinto de verano|1 vaso (300 ml)|300|150|0.2|alcohol|estimate
+Sangría|sangria|1 vaso (250 ml)|250|190|0.2|alcohol|estimate
+Vermut|vermut;vermouth|1 vaso (100 ml)|100|150|0|alcohol|estimate
+Combinado|cubata;copa;gin tonic;ron cola;whisky cola;combinado;cubalibre;gintonic|1 copa (50 ml + refresco)|250|200|0|alcohol|estimate
+Chupito|chupito|1 chupito (30 ml)|30|70|0|alcohol|estimate
+Refresco de cola|coca cola;cocacola;cola;refresco;fanta;coca|1 lata (330 ml)|330|140|0|bebida|estimate
+Refresco sin azúcar|coca zero;coca light;cocacola zero;coca cola zero;cola zero;refresco zero;zero;coca cola light;light|1 lata (330 ml)|330|1|0|bebida|estimate
+Bebida isotónica|aquarius;isotonica;powerade;gatorade;bebida isotonica|1 botella (500 ml)|500|120|0|bebida|estimate
+Agua|agua;agua con gas|1 vaso (250 ml)|250|0|0|bebida|estimate
+Aceite de oliva|aceite;aceite de oliva;aove|1 cucharada (10 g)|10|90|0|salsa|estimate
+Mayonesa|mayonesa;mahonesa;alioli|1 cucharada (15 g)|15|105|0.2|salsa|estimate
+Ketchup|ketchup;tomate frito|1 cucharada (15 g)|15|17|0.2|salsa|estimate
+Crema de cacahuete|crema de cacahuete;mantequilla de cacahuete;peanut butter|1 cucharada (15 g)|15|90|3.8|salsa|estimate
+Miel|miel|1 cucharada (20 g)|20|60|0|salsa|estimate
+Azúcar|azucar;sobre de azucar|1 sobre (8 g)|8|32|0|salsa|estimate
+Mermelada|mermelada|1 cucharada (20 g)|20|50|0|salsa|estimate
+Menú del día|menu del dia|primero + segundo + pan + postre|900|1300|50|menu|estimate

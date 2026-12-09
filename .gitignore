@@ -1,0 +1,32 @@
+# secretos y datos personales
+.env
+data/*
+!data/.gitkeep
+backups/
+logs/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# frontend
+web/node_modules/
+web/dist/
+src/kairos/static/
+
+# so
+.DS_Store
+Thumbs.db
+
+# tests
+.coverage
+htmlcov/
+web/test-results/
+web/playwright-report/

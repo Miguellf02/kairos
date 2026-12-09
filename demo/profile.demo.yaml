@@ -1,0 +1,51 @@
+# Perfil DEMO (ficticio) para capturas y pruebas. Ningún dato real.
+profile:
+  name: Alex
+  birth_date: 1994-03-12
+  sex: male
+  height_cm: 180
+  city: Valencia
+  occupation: Diseñador de producto
+  start_weight_kg: 84
+  target_weight_kg: 78
+  target_date: 2027-04-25
+  training_stopped_since: 2026-09-01
+  notes: >
+    Corre por la mañana antes de trabajar. Rodilla izquierda sensible con más de 3 carreras por semana.
+  work_schedule:
+    - start: "09:00"
+      end: "18:00"
+      label: Estudio
+  vision: >
+    Terminar un maratón sin lesionarme y llegar a 78 kg sin dietas raras.
+
+goals:
+  main:
+    - title: Bajar a 78 kg
+      description: A 0,4-0,5 kg por semana, sin extremos.
+      deadline: 2027-04-25
+      metric_name: Peso
+      metric_unit: kg
+      metric_start: 84
+      metric_target: 78
+    - title: Maratón de primavera
+      description: Terminarlo sano.
+      deadline: 2027-04-25
+  long:
+    - title: Triatlón olímpico
+      deadline: 2028-06-30
+  short:
+    - title: Entregar el rediseño del portfolio
+      deadline: 2026-12-20
+
+checklist:
+  - label: Entreno del plan hecho
+    kind: training
+  - label: Kcal dentro del objetivo
+    kind: kcal
+  - label: Proteína alcanzada
+    kind: protein
+  - label: Dormir 7,5 h
+    kind: manual
+  - label: 0 alcohol
+    kind: manual

@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import card, session_rows, bullets, stat, focus_blocks %}
+{% block body %}
+{% if focus %}{% call card(focus.countdown or focus.title, note=focus.cap_label) %}{{ focus_blocks(focus) }}{% endcall %}{% endif %}
+{% call card("Entreno") %}
+{% if day_focus %}<p style="margin:-4px 0 14px 0;font-size:13px;line-height:1.5;color:#a1a1a1;">{{ day_focus }}</p>{% endif %}
+{{ session_rows(sessions) }}
+{% endcall %}
+{% call card("Nutrición") %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+  <td style="width:50%;">{{ stat("Energía", kcal_target, "kcal") }}</td>
+  <td style="width:50%;">{{ stat("Proteína", protein_target_g, "g") }}</td>
+</tr></table>
+{% if why %}<p style="margin:12px 0 0 0;font-size:12px;line-height:1.5;color:#8f8f8f;">{{ why }}</p>{% endif %}
+{% endcall %}
+{% if agenda %}{% call card("Agenda de hoy") %}{{ bullets(agenda) }}{% endcall %}{% endif %}
+{% if upcoming %}{% call card("Próximas fechas") %}{{ bullets(upcoming, "#e8a33d", "&#9632;") }}{% endcall %}{% endif %}
+{% call card("Checklist", note="puntúa hasta 100") %}{{ bullets(checklist, "#525252", "&#9633;") }}{% endcall %}
+{% endblock %}

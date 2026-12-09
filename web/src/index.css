@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  /* Tokens de Kairos (docs/DESIGN.md). Dark-first, estilo Geist: negro casi puro, grises neutros,
+     un único acento ámbar, bordes de 1 px, radios pequeños, sin sombras. */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  --color-card: #141414;
+  --color-card-foreground: #ededed;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a1a1a1;
+  --color-subtle: #8f8f8f; /* AA sobre #0a0a0a y #111 para texto pequeño */
+  --color-border: #262626;
+  --color-input: #2e2e2e;
+  --color-ring: #e8a33d;
+  --color-primary: #ededed;
+  --color-primary-foreground: #0a0a0a;
+  --color-accent: #e8a33d; /* ámbar: el momento; único color de marca */
+  --color-accent-foreground: #0a0a0a;
+  --color-good: #46a758;
+  --color-warn: #e8a33d;
+  --color-bad: #e5484d;
+  --color-event: #12a594;
+  --color-goal: #d4d4d4;
+  /* Un color por tipo de sesión (mismos que las gráficas de Progreso, validados sobre negro) */
+  --color-run: #338ced;
+  --color-strength: #e76624;
+  --color-mma: #d28e05;
+  --color-protein: #00a888;
+
+  /* Escala tipográfica (tamaño / interlineado) */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.375rem;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 1;
+
+  /* v2.3: tarjetas más redondas y táctiles, como las apps de entreno */
+  --radius-lg: 0.875rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.3125rem;
+
+  /* Movimiento: corto, con salida suave y sin rebotes (docs/DESIGN.md, «Movimiento») */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: var(--ease-out);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  /* En el móvil la app solo se desplaza en vertical: nada puede empujar el ancho del viewport */
+  html, body, #root { max-width: 100%; overflow-x: clip; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overscroll-behavior-y: none;
+  }
+  ::selection { @apply bg-accent/30; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pt-safe-top { padding-top: calc(env(safe-area-inset-top) + 0.5rem); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ------------------------------------------------------------------ movimiento */
+
+/* Cambio de pantalla (View Transitions vía <ViewTransition default="page"> en App.tsx): la
+   pantalla que se va se apaga rápido; la nueva entra con un fundido y 6 px de subida. */
+::view-transition-old(.page) { animation: page-out 120ms var(--ease-out) both; }
+::view-transition-new(.page) { animation: page-in 260ms var(--ease-out) 40ms both; }
+::view-transition-group(.page) { animation-duration: 260ms; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Las barras de navegación van en su propia capa durante la transición: quietas y por encima
+   de la pantalla que se mueve. */
+/* Solo mientras dura la transición: Safari en iOS pinta borroso (a menos resolución) lo que lleva
+   `view-transition-name` de forma permanente, y el logo de la barra salía difuminado. */
+html:active-view-transition .vt-top { view-transition-name: top-bar; }
+html:active-view-transition .vt-bottom { view-transition-name: bottom-bar; }
+html:active-view-transition .vt-side { view-transition-name: side-bar; }
+::view-transition-group(top-bar), ::view-transition-group(bottom-bar), ::view-transition-group(side-bar) { animation: none; z-index: 10; }
+::view-transition-old(top-bar), ::view-transition-old(bottom-bar), ::view-transition-old(side-bar) { animation: none; opacity: 0; }
+::view-transition-new(top-bar), ::view-transition-new(bottom-bar), ::view-transition-new(side-bar) { animation: none; }
+
+/* Cambio de día en Hoy: el día entero se desliza, como pasar una página. Hacia mañana, entra
+   por la derecha; hacia atrás, por la izquierda. */
+::view-transition-old(.day-next) { animation: slide-out-left 200ms var(--ease-out) both; }
+::view-transition-new(.day-next) { animation: slide-in-right 320ms var(--ease-out) both; }
+::view-transition-old(.day-prev) { animation: slide-out-right 200ms var(--ease-out) both; }
+::view-transition-new(.day-prev) { animation: slide-in-left 320ms var(--ease-out) both; }
+::view-transition-group(.day-next), ::view-transition-group(.day-prev) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
+@keyframes slide-out-left { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes slide-out-right { to { opacity: 0; transform: translateX(32px); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(32px); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-32px); } }
+
+/* Contenido que llega después del esqueleto (tarjetas, listas): aparece en vez de saltar. */
+.animate-enter { animation: enter 280ms var(--ease-out) both; }
+.animate-enter-late { animation: enter 280ms var(--ease-out) 60ms both; }
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } }
+
+/* Diálogos: hoja desde abajo en el móvil, escala 0,96 en escritorio. Salida más corta. */
+.dialog-overlay[data-state='open'] { animation: fade-in 200ms var(--ease-out) both; }
+.dialog-overlay[data-state='closed'] { animation: fade-out 160ms var(--ease-out) both; }
+.dialog-content[data-state='open'] { animation: sheet-in 360ms var(--ease-drawer) both; }
+.dialog-content[data-state='closed'] { animation: sheet-out 220ms var(--ease-drawer) both; }
+@media (min-width: 40rem) {
+  .dialog-content[data-state='open'] { animation: pop-in 200ms var(--ease-out) both; }
+  .dialog-content[data-state='closed'] { animation: pop-out 140ms var(--ease-out) both; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+/* El centrado usa la propiedad `translate` (Tailwind v4), así que `transform` solo lleva la escala. */
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes pop-out { to { opacity: 0; transform: scale(0.96); } }
+
+/* Hoja «Más» del móvil: siempre desde abajo. */
+.sheet[data-state='open'] { animation: sheet-in 360ms var(--ease-drawer) both; }
+.sheet[data-state='closed'] { animation: sheet-out 220ms var(--ease-drawer) both; }
+
+/* Pestañas: el panel nuevo aparece. */
+.tab-panel[data-state='active'] { animation: fade-in 200ms var(--ease-out) both; }
+
+/* Marca hecha / no hecha: el icono entra con un leve cambio de escala. */
+.pop { animation: pop 220ms var(--ease-out) both; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0.4; } }
+
+/* Movimiento reducido: sin desplazamientos ni escalas; solo fundidos cortos. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page) { animation: fade-in 160ms ease both; }
+  ::view-transition-old(.page) { animation: fade-out 120ms ease both; }
+  ::view-transition-new(.day-next), ::view-transition-new(.day-prev) { animation: fade-in 160ms ease both; }
+  ::view-transition-old(.day-next), ::view-transition-old(.day-prev) { animation: fade-out 120ms ease both; }
+  .animate-enter, .animate-enter-late, .tab-panel[data-state='active'] { animation: fade-in 160ms ease both; }
+  .dialog-content[data-state='open'], .dialog-overlay[data-state='open'], .sheet[data-state='open'] { animation: fade-in 160ms ease both !important; }
+  .dialog-content[data-state='closed'], .dialog-overlay[data-state='closed'], .sheet[data-state='closed'] { animation: fade-out 120ms ease both !important; }
+  .pop { animation: none; }
+  *, ::before, ::after { transition-property: opacity, color, background-color, border-color !important; }
+}

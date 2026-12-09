@@ -1,0 +1,82 @@
+[project]
+name = "kairos"
+version = "2.5.0"
+description = "Kairos: objetivos, entreno y nutrición con un motor determinista"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "sqlmodel>=0.0.22",
+    "sqlalchemy>=2.0",
+    "alembic>=1.14",
+    "apscheduler>=3.10,<4",
+    "httpx>=0.28",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+    "itsdangerous>=2.2",
+    "structlog>=24.4",
+    "jinja2>=3.1",
+    "tzdata>=2024.2",
+]
+
+[project.scripts]
+kairos = "kairos.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0",
+    "hypothesis>=6.170.27",
+    "pytest-cov>=7.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kairos"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["web", "src/kairos/static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "S", "DTZ", "PTH"]
+ignore = [
+    "S101",   # assert en tests
+    "S603",   # subprocess sin shell: es intencionado (claude -p)
+    "E501",   # la longitud la gestiona ruff format; los prompts llevan líneas largas
+    "N818",   # nombres de excepciones de dominio (AgentFailed, LLMTimeout...)
+    "RUF001", "RUF002", "RUF003",  # caracteres ambiguos: el texto está en español
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "DTZ"]
+"src/kairos/infra/migrations/**" = ["N", "E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+files = ["src/kairos", "tests"]
+exclude = ["src/kairos/infra/migrations/versions"]
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]

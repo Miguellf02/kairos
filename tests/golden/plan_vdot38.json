@@ -1,0 +1,351 @@
+[
+ {
+  "monday": "2026-11-30",
+  "phase": "base",
+  "week": null,
+  "volume_km": 15.0,
+  "long_km": 8.0,
+  "sessions": [
+   "2026-11-30 07:00 strength/heavy 45'  | Legs: pierna + core",
+   "2026-12-01 07:00 run/easy 25' 3.5 | Rodaje suave 25'",
+   "2026-12-02 07:00 strength/light 45'  | Push: pecho, hombro y tríceps",
+   "2026-12-03 07:00 run/easy 25' 3.5 | Rodaje suave 25'",
+   "2026-12-04 07:00 strength/light 45'  | Pull: espalda y bíceps",
+   "2026-12-06 09:00 long_run/long 58' 8.0 | Tirada larga 8 km"
+  ]
+ },
+ {
+  "monday": "2026-12-07",
+  "phase": "base",
+  "week": null,
+  "volume_km": 18.0,
+  "long_km": 9.0,
+  "sessions": [
+   "2026-12-07 07:00 strength/heavy 45'  | Legs: pierna + core",
+   "2026-12-08 07:00 run/easy 30' 4.5 | Rodaje suave 30'",
+   "2026-12-09 07:00 strength/light 45'  | Push: pecho, hombro y tríceps",
+   "2026-12-10 07:00 run/easy 30' 4.5 | Rodaje suave 30'",
+   "2026-12-11 07:00 strength/light 45'  | Pull: espalda y bíceps",
+   "2026-12-13 09:00 long_run/long 65' 9.0 | Tirada larga 9 km"
+  ]
+ },
+ {
+  "monday": "2026-12-14",
+  "phase": "base",
+  "week": null,
+  "volume_km": 20.0,
+  "long_km": 10.0,
+  "sessions": [
+   "2026-12-14 07:00 strength/heavy 45'  | Legs: pierna + core",
+   "2026-12-15 07:00 run/easy 35' 5.0 | Rodaje suave 35'",
+   "2026-12-16 07:00 strength/light 45'  | Push: pecho, hombro y tríceps",
+   "2026-12-17 07:00 run/easy 35' 5.0 | Rodaje suave 35'",
+   "2026-12-18 07:00 strength/light 45'  | Pull: espalda y bíceps",
+   "2026-12-20 09:00 long_run/long 72' 10.0 | Tirada larga 10 km"
+  ]
+ },
+ {
+  "monday": "2026-12-21",
+  "phase": "base",
+  "week": null,
+  "volume_km": 22.5,
+  "long_km": 11.5,
+  "sessions": [
+   "2026-12-21 08:00 mma/light 60'  | MMA",
+   "2026-12-22 07:00 run/easy 40' 5.5 | Rodaje suave 40'",
+   "2026-12-23 08:00 mma/light 60'  | MMA",
+   "2026-12-24 07:00 run/easy 40' 5.5 | Rodaje suave 40'",
+   "2026-12-24 07:45 strength/light 20'  | Pierna ligera + core",
+   "2026-12-27 09:00 long_run/long 83' 11.5 | Tirada larga 11.5 km"
+  ]
+ },
+ {
+  "monday": "2026-12-28",
+  "phase": "base",
+  "week": null,
+  "volume_km": 25.5,
+  "long_km": 12.5,
+  "sessions": [
+   "2026-12-28 08:00 mma/light 60'  | MMA",
+   "2026-12-29 07:00 run/easy 45' 6.5 | Rodaje suave 45'",
+   "2026-12-30 08:00 mma/light 60'  | MMA",
+   "2026-12-31 07:00 run/easy 45' 6.5 | Rodaje suave 45'",
+   "2026-12-31 07:50 strength/light 20'  | Pierna ligera + core",
+   "2027-01-01 08:00 mma/light 60'  | MMA",
+   "2027-01-03 09:00 long_run/long 91' 12.5 | Tirada larga 12.5 km"
+  ]
+ },
+ {
+  "monday": "2027-01-04",
+  "phase": "marathon",
+  "week": 1,
+  "volume_km": 26.5,
+  "long_km": 12.5,
+  "sessions": [
+   "2027-01-04 08:00 mma/light 60'  | MMA",
+   "2027-01-05 07:00 run/quality 53' 7.0 | Rodaje 7 km + 6 rectas",
+   "2027-01-06 08:00 mma/light 60'  | MMA",
+   "2027-01-07 07:00 run/easy 49' 7.0 | Rodaje suave 7 km",
+   "2027-01-07 07:54 strength/light 20'  | Pierna ligera + core",
+   "2027-01-08 08:00 mma/light 60'  | MMA",
+   "2027-01-10 09:00 long_run/long 91' 12.5 | Tirada larga 12.5 km"
+  ]
+ },
+ {
+  "monday": "2027-01-11",
+  "phase": "marathon",
+  "week": 2,
+  "volume_km": 29.0,
+  "long_km": 14.5,
+  "sessions": [
+   "2027-01-11 08:00 mma/light 60'  | MMA",
+   "2027-01-12 07:00 run/quality 53' 7.0 | Rodaje 7 km + 6 rectas",
+   "2027-01-13 08:00 mma/light 60'  | MMA",
+   "2027-01-14 07:00 run/easy 52' 7.5 | Rodaje suave 7.5 km",
+   "2027-01-14 07:57 strength/light 20'  | Pierna ligera + core",
+   "2027-01-15 08:00 mma/light 60'  | MMA",
+   "2027-01-17 09:00 long_run/long 105' 14.5 | Tirada larga 14.5 km"
+  ]
+ },
+ {
+  "monday": "2027-01-18",
+  "phase": "marathon",
+  "week": 3,
+  "volume_km": 32.0,
+  "long_km": 16.0,
+  "sessions": [
+   "2027-01-18 08:00 mma/light 60'  | MMA",
+   "2027-01-19 07:00 run/quality 44' 8.0 | Fartlek 8x1' alegre / 1' suave",
+   "2027-01-20 08:00 mma/light 60'  | MMA",
+   "2027-01-21 07:00 run/easy 56' 8.0 | Rodaje suave 8 km",
+   "2027-01-21 08:01 strength/light 20'  | Pierna ligera + core",
+   "2027-01-22 08:00 mma/light 60'  | MMA",
+   "2027-01-24 09:00 long_run/long 116' 16.0 | Tirada larga 16 km"
+  ]
+ },
+ {
+  "monday": "2027-01-25",
+  "phase": "marathon",
+  "week": 4,
+  "volume_km": 24.0,
+  "long_km": 12.0,
+  "sessions": [
+   "2027-01-25 08:00 mma/light 60'  | MMA",
+   "2027-01-26 07:00 run/quality 46' 6.0 | Rodaje 6 km + 6 rectas",
+   "2027-01-27 08:00 mma/light 60'  | MMA",
+   "2027-01-28 07:00 run/easy 42' 6.0 | Rodaje suave 6 km",
+   "2027-01-28 07:47 strength/light 20'  | Pierna ligera + core",
+   "2027-01-29 08:00 mma/light 60'  | MMA",
+   "2027-01-31 09:00 long_run/long 87' 12.0 | Tirada larga 12 km"
+  ]
+ },
+ {
+  "monday": "2027-02-01",
+  "phase": "marathon",
+  "week": 5,
+  "volume_km": 35.0,
+  "long_km": 17.5,
+  "sessions": [
+   "2027-02-01 08:00 mma/light 60'  | MMA",
+   "2027-02-02 07:00 run/quality 59' 9.0 | Umbral 3x1,6 km, rec 2'",
+   "2027-02-03 08:00 mma/light 60'  | MMA",
+   "2027-02-04 07:00 run/easy 60' 8.5 | Rodaje suave 8.5 km",
+   "2027-02-04 08:05 strength/light 20'  | Pierna ligera + core",
+   "2027-02-05 08:00 mma/light 60'  | MMA",
+   "2027-02-07 09:00 long_run/long 127' 17.5 | Tirada larga 17.5 km"
+  ]
+ },
+ {
+  "monday": "2027-02-08",
+  "phase": "marathon",
+  "week": 6,
+  "volume_km": 38.5,
+  "long_km": 19.0,
+  "sessions": [
+   "2027-02-08 08:00 mma/light 60'  | MMA",
+   "2027-02-09 07:00 run/quality 68' 10.0 | Series 6x1 km, rec 2'",
+   "2027-02-10 08:00 mma/light 60'  | MMA",
+   "2027-02-11 07:00 run/easy 66' 9.5 | Rodaje suave 9.5 km",
+   "2027-02-11 08:11 strength/light 20'  | Pierna ligera + core",
+   "2027-02-12 08:00 mma/light 60'  | MMA",
+   "2027-02-14 09:00 long_run/long 138' 19.0 | Tirada larga 19 km"
+  ]
+ },
+ {
+  "monday": "2027-02-15",
+  "phase": "marathon",
+  "week": 7,
+  "volume_km": 42.5,
+  "long_km": 21.0,
+  "sessions": [
+   "2027-02-15 08:00 mma/light 60'  | MMA",
+   "2027-02-16 07:00 run/quality 67' 11.0 | Tempo 7 km a umbral",
+   "2027-02-17 08:00 mma/light 60'  | MMA",
+   "2027-02-18 07:00 run/easy 74' 10.5 | Rodaje suave 10.5 km",
+   "2027-02-18 08:19 strength/light 20'  | Pierna ligera + core",
+   "2027-02-19 08:00 mma/light 60'  | MMA",
+   "2027-02-21 09:00 long_run/long 152' 21.0 | Tirada larga 21 km"
+  ]
+ },
+ {
+  "monday": "2027-02-22",
+  "phase": "marathon",
+  "week": 8,
+  "volume_km": 32.0,
+  "long_km": 15.5,
+  "sessions": [
+   "2027-02-22 08:00 mma/light 60'  | MMA",
+   "2027-02-23 07:00 run/quality 60' 8.0 | Rodaje 8 km + 6 rectas",
+   "2027-02-24 08:00 mma/light 60'  | MMA",
+   "2027-02-25 07:00 run/easy 60' 8.5 | Rodaje suave 8.5 km",
+   "2027-02-25 08:05 strength/light 20'  | Pierna ligera + core",
+   "2027-02-26 08:00 mma/light 60'  | MMA",
+   "2027-02-28 09:00 long_run/long 112' 15.5 | Tirada larga 15.5 km"
+  ]
+ },
+ {
+  "monday": "2027-03-01",
+  "phase": "marathon",
+  "week": 9,
+  "volume_km": 47.0,
+  "long_km": 23.5,
+  "sessions": [
+   "2027-03-01 08:00 mma/light 60'  | MMA",
+   "2027-03-02 07:00 run/quality 68' 12.0 | Series 6x1 km, rec 2'",
+   "2027-03-03 08:00 mma/light 60'  | MMA",
+   "2027-03-04 07:00 run/easy 80' 11.5 | Rodaje suave 11.5 km",
+   "2027-03-04 08:25 strength/light 20'  | Pierna ligera + core",
+   "2027-03-05 08:00 mma/light 60'  | MMA",
+   "2027-03-07 09:00 long_run/long 170' 23.5 | Tirada larga 23.5 km"
+  ]
+ },
+ {
+  "monday": "2027-03-08",
+  "phase": "marathon",
+  "week": 10,
+  "volume_km": 51.5,
+  "long_km": 25.5,
+  "sessions": [
+   "2027-03-08 08:00 mma/light 60'  | MMA",
+   "2027-03-09 07:00 run/quality 79' 13.0 | Ritmo maratón 9 km",
+   "2027-03-10 08:00 mma/light 60'  | MMA",
+   "2027-03-11 07:00 run/easy 91' 13.0 | Rodaje suave 13 km",
+   "2027-03-11 08:36 strength/light 20'  | Pierna ligera + core",
+   "2027-03-12 08:00 mma/light 60'  | MMA",
+   "2027-03-14 09:00 long_run/long 185' 25.5 | Tirada larga 25.5 km"
+  ]
+ },
+ {
+  "monday": "2027-03-15",
+  "phase": "marathon",
+  "week": 11,
+  "volume_km": 56.0,
+  "long_km": 28.0,
+  "sessions": [
+   "2027-03-15 08:00 mma/light 60'  | MMA",
+   "2027-03-16 07:00 run/quality 73' 14.5 | Tempo 8 km a umbral",
+   "2027-03-17 08:00 mma/light 60'  | MMA",
+   "2027-03-18 07:00 run/easy 95' 13.5 | Rodaje suave 13.5 km",
+   "2027-03-18 08:40 strength/light 20'  | Pierna ligera + core",
+   "2027-03-19 08:00 mma/light 60'  | MMA",
+   "2027-03-21 09:00 long_run/long 203' 28.0 | Tirada larga 28 km"
+  ]
+ },
+ {
+  "monday": "2027-03-22",
+  "phase": "marathon",
+  "week": 12,
+  "volume_km": 42.5,
+  "long_km": 21.0,
+  "sessions": [
+   "2027-03-22 08:00 mma/light 60'  | MMA",
+   "2027-03-23 07:00 run/quality 81' 11.0 | Rodaje 11 km + 6 rectas",
+   "2027-03-24 08:00 mma/light 60'  | MMA",
+   "2027-03-25 07:00 run/easy 74' 10.5 | Rodaje suave 10.5 km",
+   "2027-03-25 08:19 strength/light 20'  | Pierna ligera + core",
+   "2027-03-26 08:00 mma/light 60'  | MMA",
+   "2027-03-28 09:00 long_run/long 152' 21.0 | Tirada larga 21 km"
+  ]
+ },
+ {
+  "monday": "2027-03-29",
+  "phase": "marathon",
+  "week": 13,
+  "volume_km": 58.5,
+  "long_km": 30.0,
+  "sessions": [
+   "2027-03-29 08:00 mma/light 60'  | MMA",
+   "2027-03-30 07:00 run/quality 91' 15.0 | Ritmo maratón 11 km",
+   "2027-03-31 08:00 mma/light 60'  | MMA",
+   "2027-04-01 07:00 run/easy 95' 13.5 | Rodaje suave 13.5 km",
+   "2027-04-01 08:40 strength/light 20'  | Pierna ligera + core",
+   "2027-04-02 08:00 mma/light 60'  | MMA",
+   "2027-04-04 09:00 long_run/long 218' 30.0 | Tirada larga 30 km"
+  ]
+ },
+ {
+  "monday": "2027-04-05",
+  "phase": "taper",
+  "week": 14,
+  "volume_km": 48.0,
+  "long_km": 24.0,
+  "sessions": [
+   "2027-04-05 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-06 07:00 run/quality 68' 12.0 | Series 6x1 km, rec 2'",
+   "2027-04-07 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-08 07:00 run/easy 84' 12.0 | Rodaje suave 12 km",
+   "2027-04-08 08:29 strength/light 20'  | Pierna ligera + core",
+   "2027-04-11 09:00 long_run/long 174' 24.0 | Tirada larga 24 km"
+  ]
+ },
+ {
+  "monday": "2027-04-12",
+  "phase": "taper",
+  "week": 15,
+  "volume_km": 36.0,
+  "long_km": 18.0,
+  "sessions": [
+   "2027-04-12 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-13 07:00 run/quality 56' 9.0 | Ritmo maratón 5 km",
+   "2027-04-14 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-15 07:00 run/easy 63' 9.0 | Rodaje suave 9 km",
+   "2027-04-15 08:08 strength/light 20'  | Pierna ligera + core",
+   "2027-04-18 09:00 long_run/long 130' 18.0 | Tirada larga 18 km"
+  ]
+ },
+ {
+  "monday": "2027-04-19",
+  "phase": "taper",
+  "week": 16,
+  "volume_km": 10.5,
+  "long_km": 0.0,
+  "sessions": [
+   "2027-04-19 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-20 07:00 run/easy 30' 4.5 | Rodaje 30' con 3x1' a ritmo maratón",
+   "2027-04-22 07:00 run/easy 42' 6.0 | Rodaje suave 6 km",
+   "2027-04-25 09:00 long_run/race 240' 42.2 | Maratón de primavera"
+  ]
+ },
+ {
+  "monday": "2027-04-26",
+  "phase": "recovery",
+  "week": null,
+  "volume_km": 0.0,
+  "long_km": 0.0,
+  "sessions": [
+   "2027-04-28 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-04-30 08:00 mma/light 60'  | MMA (técnica suave)"
+  ]
+ },
+ {
+  "monday": "2027-05-03",
+  "phase": "recovery",
+  "week": null,
+  "volume_km": 0.0,
+  "long_km": 0.0,
+  "sessions": [
+   "2027-05-05 08:00 mma/light 60'  | MMA (técnica suave)",
+   "2027-05-07 08:00 mma/light 60'  | MMA (técnica suave)"
+  ]
+ }
+]

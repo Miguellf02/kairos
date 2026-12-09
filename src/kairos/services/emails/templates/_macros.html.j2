@@ -1,0 +1,69 @@
+{% macro card(title, note="") -%}
+<tr><td style="padding:0 0 12px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#111111;border:1px solid #262626;border-radius:8px;">
+<tr><td style="padding:16px 20px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px 0;"><tr>
+<td style="font-size:14px;font-weight:500;color:#ededed;">{{ title }}</td>
+{% if note %}<td align="right" style="font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#8f8f8f;">{{ note }}</td>{% endif %}
+</tr></table>
+{{ caller() }}
+</td></tr></table>
+</td></tr>
+{%- endmacro %}
+
+{% macro session_rows(sessions) -%}
+{% for s in sessions %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px 0;"><tr>
+  <td valign="top" style="width:52px;font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:13px;color:#a1a1a1;">{{ s.time }}</td>
+  <td valign="top" style="font-size:14px;color:#ededed;">
+    <div style="font-weight:500;">{{ s.title }}</div>
+    <div style="font-size:12px;color:#a1a1a1;margin-top:2px;">{{ s.meta }}</div>
+    {% if s.description %}<div style="font-size:12px;line-height:1.5;color:#8f8f8f;margin-top:4px;">{{ s.description }}</div>{% endif %}
+  </td>
+</tr></table>
+{% else %}
+<p style="margin:0;font-size:14px;color:#a1a1a1;">Descanso. Paseo, sueño y proteína.</p>
+{% endfor %}
+{%- endmacro %}
+
+{% macro bullets(items, color="#8f8f8f", mark="&#8212;") -%}
+{% for t in items %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px 0;"><tr>
+<td valign="top" style="width:18px;font-size:13px;line-height:21px;color:{{ color }};">{{ mark|safe }}</td>
+<td style="font-size:14px;line-height:21px;color:#ededed;">{{ t }}</td>
+</tr></table>
+{% endfor %}
+{%- endmacro %}
+
+{% macro stat(label, value, unit="") -%}
+<div style="font-size:12px;color:#a1a1a1;">{{ label }}</div>
+<div style="font-size:22px;font-weight:600;letter-spacing:-.02em;color:#ededed;margin-top:2px;">{{ value }}{% if unit %}<span style="font-size:13px;font-weight:400;color:#a1a1a1;"> {{ unit }}</span>{% endif %}</div>
+{%- endmacro %}
+
+{# Medidor 0-100 hecho con celdas: funciona en todos los clientes de correo. #}
+{% macro meter(score) -%}
+{% set pct = [[score, 0]|max, 100]|min %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 4px 0;"><tr>
+{% if pct > 0 %}<td width="{{ pct }}%" style="height:6px;background:{{ '#ededed' if pct >= 80 else '#8f8f8f' }};border-radius:3px 0 0 3px;font-size:0;line-height:0;">&nbsp;</td>{% endif %}
+{% if pct < 100 %}<td style="height:6px;background:#1a1a1a;font-size:0;line-height:0;">&nbsp;</td>{% endif %}
+</tr></table>
+<p style="margin:0;font-size:11px;color:#8f8f8f;">Desde <span style="color:#e8a33d;">80</span> cuenta como día hecho.</p>
+{%- endmacro %}
+
+{% macro focus_blocks(f, links=False) -%}
+{% if f.note %}<p style="margin:0 0 12px 0;font-size:14px;color:#ededed;">{{ f.note }}</p>{% endif %}
+{% for b in f.blocks %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px 0;"><tr>
+  <td valign="top" style="width:52px;font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:13px;color:#e8a33d;">{{ b.minutes }}'</td>
+  <td valign="top" style="font-size:14px;color:#ededed;">
+    <div style="font-weight:500;">{{ b.title }}</div>
+    {% if b.deliverable %}<div style="font-size:13px;line-height:1.5;color:#a1a1a1;margin-top:2px;">{{ b.deliverable }}</div>{% endif %}
+    {% if links and b.status == "pending" %}
+    <div style="font-size:13px;margin-top:8px;">
+      <a href="{{ b.links.done }}" style="color:#46a758;text-decoration:underline;">Hecho</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="{{ b.links.partial }}" style="color:#e8a33d;text-decoration:underline;">A medias</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="{{ b.links.missed }}" style="color:#e5484d;text-decoration:underline;">No</a>
+    </div>
+    {% elif links %}<div style="font-size:12px;color:#8f8f8f;margin-top:4px;">{{ b.status_label }}</div>{% endif %}
+  </td>
+</tr></table>
+{% endfor %}
+{%- endmacro %}
