@@ -1,43 +1,45 @@
 # kairos
 
-Planificador personal de entreno, nutrición, hábitos y focos con fecha (un examen, un trabajo nuevo). Cada mañana dice
-qué toca hoy (sesión con hora y ritmos, energía y proteína) y cada noche revisa el día con una
-puntuación. Las cifras las calcula un motor determinista; la IA solo redacta y estima comidas.
+[![CI](https://github.com/Miguellf02/kairos/actions/workflows/ci.yml/badge.svg)](https://github.com/Miguellf02/kairos/actions/workflows/ci.yml)
 
-![Hoy, en escritorio (BD demo)](docs/screenshots/after/desktop-hoy.png)
+A personal planner for training, food, habits and anything with a deadline, like an exam or a new job. In the morning it
+tells you what today looks like: the session, with its time and paces, and how much to eat. At night it reviews the day
+and gives it a score.
+
+The app and most of the docs are in Spanish.
+
+![Today screen on desktop, demo data](docs/screenshots/after/desktop-hoy.png)
 
 <p>
-  <img src="docs/screenshots/after/mobile-hoy.png" alt="Hoy en el móvil" width="200">
-  <img src="docs/screenshots/after/mobile-plan.png" alt="Plan en el móvil" width="200">
-  <img src="docs/screenshots/after/mobile-nutricion.png" alt="Nutrición en el móvil" width="200">
+  <img src="docs/screenshots/after/mobile-hoy.png" alt="Today screen on a phone" width="200">
+  <img src="docs/screenshots/after/mobile-plan.png" alt="Plan screen on a phone" width="200">
+  <img src="docs/screenshots/after/mobile-nutricion.png" alt="Food screen on a phone" width="200">
 </p>
 
-Capturas generadas con la BD de demostración (`scripts/seed_demo.py`): datos sintéticos, ningún
-dato real.
+The screenshots use the demo database (`scripts/seed_demo.py`). None of it is real data.
 
-## Determinista primero
+## The model never decides a number
 
-- **Todo número sale de `src/kairos/engine/`**: Python puro, sin IO, con tests de propiedades
-  (Hypothesis) y un plan golden. Energía (Mifflin-St Jeor + actividad), ritmos (VDOT de Daniels),
-  plan de maratón por fases, puntuación diaria ponderada, desviaciones y replanificación con
-  reglas con nombre. Detalle en [docs/ENGINE.md](docs/ENGINE.md).
-- **La IA redacta y estima, no decide.** Tres agentes con salida JSON validada: FoodEstimator (solo
-  para lo que la BD de alimentos no reconoce), redactor de la revisión y Strategist semanal. Un
-  guard rechaza textos con cifras que no estén en los datos que recibieron. Sin IA, la app
-  funciona igual con plantillas. [ADR 0002](docs/adr/0002-capa-ia.md).
-- **Cada cifra dice de dónde sale**: «BD · estimado», «Tuyo», «IA · estimado».
+- **Every number comes from `src/kairos/engine/`.** It is plain Python with no I/O, covered by property tests
+  (Hypothesis) and a golden plan. It works out energy (Mifflin-St Jeor plus activity), running paces (Daniels' VDOT), a
+  phased marathon plan, the daily score, and what to change when a day goes off plan.
+  Formulas are in [docs/ENGINE.md](docs/ENGINE.md).
+- **Claude writes, and estimates meals the food database doesn't know.** Three agents return validated JSON. A guard
+  rejects any text with a figure that wasn't in the data the agent received. With the AI switched off, the app falls back
+  to templates and keeps working. See [ADR 0002](docs/adr/0002-capa-ia.md).
+- **Each figure says where it came from**: the database, you, or an AI estimate.
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  PWA["PWA React 19<br/>Vite · Tailwind v4"] -- "cookie de sesión" --> API
-  subgraph P["kairos serve (un proceso, un puerto)"]
-    API["FastAPI<br/>API + frontend estático<br/>cabeceras, CSRF, /api/health"]
-    SVC["services/<br/>plan · revisión · comida · stats · emails"]
-    ENG["engine/<br/>energía · ritmos · plan · puntuación<br/>desviaciones · replan · guardrails"]
-    AI["ai/<br/>agentes · guard · LLMClient"]
-    SCH["APScheduler<br/>07:30 · 21:30 · dom · 04:00"]
+  PWA["PWA, React 19<br/>Vite, Tailwind v4"] -- "session cookie" --> API
+  subgraph P["kairos serve (one process, one port)"]
+    API["FastAPI<br/>API and static frontend<br/>security headers, CSRF, /api/health"]
+    SVC["services/<br/>plan, review, food, stats, emails"]
+    ENG["engine/<br/>energy, paces, plan, score,<br/>deviations, replanning, guardrails"]
+    AI["ai/<br/>agents, guard, LLMClient"]
+    SCH["APScheduler<br/>07:30, 21:30, Sundays, 04:00"]
   end
   DB[("SQLite + Alembic")]
   CL["claude -p<br/>(Claude Code headless)"]
@@ -50,92 +52,78 @@ flowchart LR
   SVC --> SMTP
 ```
 
-- Cuentas con usuario y contraseña; cada una solo ve sus datos
-  ([ADR 0005](docs/adr/0005-cuentas.md)).
-- La marca vive en una constante (`src/kairos/brand.py`, `web/src/brand.ts`;
-  [ADR 0004](docs/adr/0004-marca-en-una-constante.md)).
-- Plan de migración a AWS en [docs/AWS.md](docs/AWS.md).
+- Accounts use a username and password, and each one only sees its own data ([ADR 0005](docs/adr/0005-cuentas.md)).
+- The brand lives in one constant: `src/kairos/brand.py` and `web/src/brand.ts`
+  ([ADR 0004](docs/adr/0004-marca-en-una-constante.md)).
+- [docs/AWS.md](docs/AWS.md) has a plan for moving it to AWS.
 
-## Arrancar
+## Run it
 
-Requisitos: Python 3.12 con [uv](https://docs.astral.sh/uv/), Node 22 y, para la IA,
-[Claude Code](https://code.claude.com) con sesión iniciada (opcional).
+You need Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node 22. The AI features also need
+[Claude Code](https://code.claude.com), signed in.
 
 ```bash
-cp .env.example .env                          # contraseña, secreto de sesión, SMTP
-cp profile.example.yaml data/profile.yaml     # perfil semilla (solo el primer arranque)
+cp .env.example .env                          # password, session secret, SMTP
+cp profile.example.yaml data/profile.yaml     # starting profile, read on first run only
 uv sync
-(cd web && npm ci && npm run build)           # compila el frontend en src/kairos/static
+(cd web && npm ci && npm run build)           # builds the frontend into src/kairos/static
 uv run kairos                                 # http://127.0.0.1:8000
 ```
 
-Las migraciones se aplican al arrancar. Variables con prefijo `KAIROS_`. Para el frontend con recarga en caliente: `uv run kairos` y, en otra terminal,
-`cd web && npm run dev`.
+Migrations run on startup. Settings use the `KAIROS_` prefix. For frontend hot reload, keep `uv run kairos` running and
+start `cd web && npm run dev` in another terminal.
 
-Para probar sin datos propios, la BD demo:
+To try it without your own data:
 
 ```bash
 uv run python scripts/seed_demo.py data/demo
 KAIROS_DATA_DIR=data/demo KAIROS_DB_FILE=demo.db KAIROS_PORT=8101 KAIROS_LLM_ENABLED=false uv run kairos
 ```
 
-### Comandos
-
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `kairos` / `kairos serve` | API + frontend + scheduler |
-| `kairos email morning\|evening [--date D] [--preview f.html] [--no-ai]` | Envía o previsualiza un email |
-| `kairos review [--date D] [--no-ai]` | Revisión del día, sin email |
-| `kairos plan [--days N]` | Regenera el plan desde hoy |
-| `kairos strategist` | Revisión estratégica ahora |
-| `kairos eval food\|writer\|all` | Evals de la IA (usan Claude) |
-| `kairos backup [--dest D]` / `kairos restore F` | Copia y restauración de la BD |
+| `kairos` or `kairos serve` | API, frontend and scheduler |
+| `kairos email morning\|evening [--date D] [--preview f.html] [--no-ai]` | Sends or previews an email |
+| `kairos review [--date D] [--no-ai]` | Reviews a day without emailing |
+| `kairos plan [--days N]` | Rebuilds the plan from today |
+| `kairos strategist` | Runs the weekly strategy review now |
+| `kairos eval food\|writer\|all` | AI evals (these call Claude) |
+| `kairos backup [--dest D]`, `kairos restore F` | Backs up or restores the database |
 
-## Probar
+## Tests
 
 ```bash
-uv run pytest --cov=kairos        # backend: unidad, propiedades, golden, API (no llaman a Claude)
+uv run pytest --cov=kairos        # unit, property, golden and API tests; none call Claude
 uv run ruff check . && uv run mypy
 cd web
-npm test                          # componentes (Vitest)
-npm run build && npm run test:e2e # Playwright: escritorio y móvil, con axe WCAG AA
+npm test                          # components (Vitest)
+npm run build && npm run test:e2e # Playwright on desktop and mobile, with axe WCAG AA checks
 ```
 
-Los e2e levantan su propia instancia en `:8110` con la BD demo en un directorio temporal. CI en
-GitHub Actions ejecuta todo lo anterior en cada push ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+The end-to-end tests start their own server on `:8110` with the demo database in a temporary folder. CI runs all of this
+on every push.
 
-## Estructura
+## Where things are
 
 ```text
 src/kairos/
-  engine/        motor determinista (puro, sin IO)
-  services/      casos de uso: plan, revisión, comida, stats, emails
-  ai/            agentes, esquemas, guard de textos, LLMClient
-  api/           FastAPI: rutas, auth, seguridad
-  infra/         BD (SQLModel + Alembic), scheduler, email, logs, backup, ajustes
-  domain/        tipos compartidos
-  data/          BD de alimentos (CSV)
-  brand.py       nombre, tagline, colores, palabras prohibidas
-web/
-  src/pages/     Hoy, Plan, Nutrición, Progreso, Objetivos, Futuro, Comunidad, Ajustes, onboarding
-  src/components/  ui/ (primitivas), art/ (ilustraciones SVG), Calendar, Checklist…
-  e2e/           Playwright
-  scripts/brand.ts  genera favicon, iconos, splash y PNG de los emails
-tests/           pytest (golden en tests/golden)
-scripts/         BD demo, servidor e2e, capturas, comprobación de migraciones
-docs/            ENGINE, DESIGN, VISION, COMMUNITY, AWS, adr/, capturas
+  engine/        deterministic engine, no I/O
+  services/      plan, review, food, stats, emails
+  ai/            agents, schemas, text guard, LLMClient
+  api/           FastAPI routes, auth, security
+  infra/         database, scheduler, email, logs, backups, settings
+  domain/        shared types
+  data/          food database (CSV)
+web/             React app, Playwright tests
+tests/           pytest
+docs/            engine, design, community, AWS, decision records
 ```
 
-## Documentación
+## Privacy
 
-- [docs/ENGINE.md](docs/ENGINE.md): fórmulas, constantes y fuentes del motor.
-- [docs/DESIGN.md](docs/DESIGN.md): tokens, componentes, ilustraciones y lista anti AI-slop.
-- [docs/COMMUNITY.md](docs/COMMUNITY.md): la comunidad (opt-in, por ciudad, sin gente inventada).
-- [docs/VISION.md](docs/VISION.md), [docs/AWS.md](docs/AWS.md): hacia dónde podría ir.
-- [docs/adr/](docs/adr/): decisiones y por qué.
+Secrets live only in `.env`. `data/`, `.env`, backups and logs stay out of git. Logs leave out personal text unless you
+set `KAIROS_LOG_PERSONAL_DATA=true`. The app never reads or stores Claude tokens; it runs the official binary.
 
-## Privacidad
+## License
 
-Secretos solo en `.env`; `data/`, `.env`, copias y logs fuera de git. Los logs no incluyen textos
-personales salvo `KAIROS_LOG_PERSONAL_DATA=true`. La app nunca lee ni guarda tokens de Claude:
-ejecuta el binario oficial.
+MIT
