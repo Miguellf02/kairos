@@ -112,7 +112,7 @@ function Joined({ overview, profile, onChange }: { overview: CommunityOverview; 
             <span>Visible para otros</span>
             <Switch checked={profile.visible} onCheckedChange={(v) => void toggleVisible(v)} aria-label="Visible para otros" />
           </label>
-                    <Button variant="ghost" size="sm" className="mt-3 text-bad" onClick={() => void leave()}>Borrar mi perfil</Button>
+                    <Button variant="ghost" size="sm" className="mt-3 text-[#ff9592] hover:text-[#ff9592]" onClick={() => void leave()}>Borrar mi perfil</Button>
         </Section>
         <BlocksSection data={blocks.data} onChange={refresh} />
         <SafetyNotes />
